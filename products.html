@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Braid Bar - Products</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body id="products-page">
+
+<header>
+    <h1>T h e  B r a i d  B a r</h1>
+    <h2>Products</h2>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="about.html">About Us</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<div class="shop-container">
+
+    <aside class="sidebar">
+        <h3>Shop By Category</h3>
+        <ul>
+            <li><a href="#" class="filter-btn active" data-category="all">Shop All Hair</a></li>
+            <li><a href="#" class="filter-btn" data-category="braiding">Braiding Hair</a></li>
+            <li><a href="#" class="filter-btn" data-category="clipins">Clip Ins</a></li>
+            <li><a href="#" class="filter-btn" data-category="bundles">Bundles</a></li>
+            <li><a href="#" class="filter-btn" data-category="wigs">Wigs</a></li>
+        </ul>
+    </aside>
+
+    <main class="products-area">
+        <div class="products-grid">
+
+            <!-- Braiding -->
+            <div class="product-card" data-category="braiding">
+                <img src="../Assets/kanekalon.jpg" alt="Kanekalon Braiding Hair">
+                <h3>Kanekalon Braiding Hair</h3>
+                <p>$900.00</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="braiding">
+                <img src="../Assets/Xpression braid.jpg" alt="X-Pression Braiding Hair">
+                <h3>X-Pression Braiding Hair</h3>
+                <p>$1,000.00</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="braiding">
+                <img src="../Assets/human.jpg" alt="Human Braiding Hair">
+                <h3>Human Braiding Hair</h3>
+                <p>$3,000.00</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <!-- Wigs -->
+            <div class="product-card" data-category="wigs">
+                <img src="../Assets/sensationnel.jpg" alt="Sensationnel What Lace 13X6 Lacefront Wig">
+                <h3>Sensationnel What Lace 13X6 Lacefront Wig</h3>
+                <p>$25,000.00</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="wigs">
+                <img src="../Assets/unice1.jpg" alt="UNice 7x5 Bye-Bye Slip">
+                <h3>UNice 7x5 Bye-Bye Slip™ & 13x4 HD Lace</h3>
+                <p>$15,000.00</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="wigs">
+                <img src="../Assets/unice2.jpg" alt="UNice 13x4 Bye Bye Slip">
+                <h3>UNice 13x4 Bye Bye Slip™ Lace Frontal</h3>
+                <p>$19,540.00</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="wigs">
+                <img src="../Assets/luvme.jpg" alt="Luvme Hair Closure Wig">
+                <h3>Luvme Hair PreMax Blonde Mix Closure Wig</h3>
+                <p>$16,650.00</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <!-- Bundles -->
+            <div class="product-card" data-category="bundles">
+                <img src="../Assets/seabali.jpg" alt="Indique Sea Bali Wavy">
+                <h3>Indique Sea Bali Wavy Extension</h3>
+                <p>$14,000.00</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="bundles">
+                <img src="../Assets/remix.jpg" alt="Indique Remix Straight">
+                <h3>Indique Remix Straight Hair Extensions</h3>
+                <p>$27,650.00</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <!-- Clip Ins -->
+            <div class="product-card" data-category="clipins">
+                <img src="../Assets/blowout.jpg" alt="Blow-Out Tape-In">
+                <h3>Indique Blow-Out Tape-In Hair Extensions</h3>
+                <p>$17,650.00</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="clipins">
+                <img src="../Assets/relaxed.jpg" alt="Relaxed Straight Tape-In">
+                <h3>Indique Relaxed Straight Tape-In Hair Extensions</h3>
+                <p>$17,780.00</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-category="clipins">
+                <img src="../Assets/curly.jpg" alt="Curly Tape-In">
+                <h3>Indique Curly Tape-In Hair Extensions</h3>
+                <p>$17,920.00</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+        </div>
+    </main>
+
+</div>
+
+<script>
+    const addButtons = document.querySelectorAll(".add-to-cart");
+
+    addButtons.forEach(button => {
+        button.addEventListener("click", function() {
+
+            const card = this.parentElement;
+            const name = card.querySelector("h3").innerText;
+            const priceText = card.querySelector("p:nth-of-type(1)").innerText;
+            const price = parseFloat(priceText.replace(/[$,]/g,""));
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            const existing = cart.find(item => item.name === name);
+
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ name: name, price: price, quantity: 1 });
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+            alert(name + " added to cart!");
+        });
+    });
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const productCards = document.querySelectorAll(".product-card");
+
+    filterButtons.forEach(button => {
+        button.addEventListener("click", function(e) {
+            e.preventDefault();
+
+            filterButtons.forEach(btn => btn.classList.remove("active"));
+            this.classList.add("active");
+
+            const category = this.getAttribute("data-category");
+
+            productCards.forEach(card => {
+                if (category === "all" || card.getAttribute("data-category") === category) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

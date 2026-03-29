@@ -1,0 +1,80 @@
+<!--Chanoya Senior 2205626-->
+<!--Module: Web Programming (CIT2011)-->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>The Braid Bar</title>
+        <link rel="stylesheet" href="../style.css">
+    </head>
+    <body id="register-page">
+        <h1>T h e  B r a i d  B a r</h1>
+        <h2> Register here</h2>
+
+        <form id="registerform">
+            <label for="firstname">First name:</label>
+            <input type="text" id="firstname">
+
+            <label for="lastname">Last name:</label>
+            <input type="text" id="lastname">
+
+            <label for="dob">Birthday:</label>
+            <input type="date" id="dob">
+
+            <label for="email">Email:</label>
+            <input type="text" id="email">
+
+            <label for="reguser">Username:</label>
+            <input type="text" id="reguser">
+
+            <label for="regpass">Password:</label>
+            <input type="password" id="regpass">
+
+            <button type="button" id="registerbutton">Register</button>
+        </form>
+
+        <a href="login.html">Click here to login</a>
+        <script>
+    document.getElementById("registerbutton").addEventListener("click", function() {
+
+        const firstname = document.getElementById("firstname").value.trim();
+        const lastname = document.getElementById("lastname").value.trim();
+        const dob = document.getElementById("dob").value;
+        const email = document.getElementById("email").value.trim();
+        const username = document.getElementById("reguser").value.trim();
+        const password = document.getElementById("regpass").value.trim();
+
+        if (firstname === "" || lastname === "" || dob === "" || email === "" || username === "" || password === "") {
+            alert("Please fill in all fields.");
+            return;
+        }
+
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+
+        const existingUser = users.find(user => user.username === username);
+
+        if (existingUser) {
+            alert("Username already exists. Please choose another.");
+            return;
+        }
+
+        const newUser = {
+            firstname: firstname,
+            lastname: lastname,
+            dob: dob,
+            email: email,
+            username: username,
+            password: password
+        };
+
+        users.push(newUser);
+
+        localStorage.setItem("users", JSON.stringify(users));
+
+        alert("Registration successful! You can now login.");
+
+        window.location.href = "login.html";
+    });
+</script>
+    </body>
+</html>

@@ -1,0 +1,67 @@
+<!--Chanoya Senior 2205626-->
+<!--Module: Web Programming (CIT2011)-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Braid Bar - Cart</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <h1>T h e  B r a i d  B a r</h1>
+    <h2>Shopping Cart</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="about.html">About Us</a>
+        <a href="login.html">Login</a>
+    </nav>
+
+    <table id="cart-table">
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+        </tr>
+
+        <!-- Grand Total -->
+        <tr>
+            <td colspan="3" style="text-align: right;"><strong>Grand Total:</strong></td>
+            <td><strong>$0.00</strong></td>
+        </tr>
+    </table>
+
+    <div style="margin: 20px;">
+        <button type="button" id="checkout-button">Proceed to Checkout</button>
+    </div>
+
+    <script>
+        const table = document.getElementById("cart-table");
+        const inputs = table.querySelectorAll("input[type='number']");
+
+        function updateCart() {
+            let grandTotal = 0;
+            inputs.forEach(input => {
+                const row = input.parentElement.parentElement;
+                const price = parseFloat(row.cells[1].innerText.replace(/[$,]/g,""));
+                const qty = parseInt(input.value);
+                const total = price * qty;
+                row.cells[3].innerText = "$" + total.toLocaleString(undefined,{minimumFractionDigits:2});
+                grandTotal += total;
+            });
+            const lastRow = table.rows[table.rows.length-1];
+            lastRow.cells[3].innerText = "$" + grandTotal.toLocaleString(undefined,{minimumFractionDigits:2});
+        }
+
+        inputs.forEach(input => input.addEventListener("change", updateCart));
+        updateCart();
+
+        document.getElementById("checkout-button").addEventListener("click", function(){
+            alert("Thank you! Your order has been processed.");
+        });
+    </script>
+</body>
+</html>

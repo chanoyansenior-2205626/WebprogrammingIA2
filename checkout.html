@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - The Braid Bar</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body id="checkout-page">
+
+    <header>
+        <h1>T h e  B r a i d  B a r</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="cart.html">Cart</a>
+            <a href="about.html">About Us</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="checkout-card">
+            <h2>Checkout</h2>
+
+            <form id="checkoutForm">
+
+                <div class="form-group">
+                    <label for="fullname">Full Name:</label>
+                    <input type="text" id="fullname" placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address:</label>
+                    <textarea id="address" rows="3" placeholder="Enter your delivery address"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount Being Paid (JMD $):</label>
+                    <input type="number" id="amount" placeholder="0.00">
+                </div>
+
+                <div class="checkout-buttons">
+                    <button type="button" onclick="confirmOrder()">Confirm</button>
+                    <button type="button" onclick="cancelOrder()">Cancel</button>
+                    <button type="button" onclick="clearAll()">Clear All</button>
+                    <button type="button" onclick="goToCart()">Close</button>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 The Braid Bar. All rights reserved.</p>
+        <p>
+            <a href="about.html">About Us</a> |
+            <a href="mailto:2205626@utech.edu.jm">Contact Us</a>
+        </p>
+    </footer>
+
+    <script>
+        function confirmOrder() {
+            var name = document.getElementById("fullname").value;
+            var address = document.getElementById("address").value;
+            var amount = document.getElementById("amount").value;
+
+            if (name == "" || address == "" || amount == "") {
+                alert("Please fill out all fields.");
+            } else {
+                alert("Order Confirmed! Thank you for shopping at The Braid Bar.");
+                window.location.href = "index.html";
+            }
+        }
+
+        function cancelOrder() {
+            alert("Order Cancelled.");
+            window.location.href = "cart.html";
+        }
+
+        function clearAll() {
+            document.getElementById("checkoutForm").reset();
+        }
+
+        function goToCart() {
+            window.location.href = "cart.html";
+        }
+    </script>
+
+</body>
+</html>
